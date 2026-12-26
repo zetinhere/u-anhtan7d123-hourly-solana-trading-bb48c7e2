@@ -7,7 +7,9 @@
 // recent losers trading below their EMA and toward calmer names, sizes total
 // exposure by a market trend score, rebalances infrequently (fees + impact are
 // ~15-25 bps a side, so turnover is the enemy), and steps aside entirely after a
-// 2% equity drawdown from its peak, cooling off before it may re-enter.
+// 1.75% equity drawdown from its peak, cooling off before it may re-enter. The
+// drawdown threshold sits on a plateau of the rolling-window results (1.7-1.8%
+// all behave alike in both the dev cut and its mirror), not on a spike.
 //
 // Deterministic: no clock, no randomness, no environment reads. Orders decided on
 // a bar fill at the next bar's open under the harness model; sell proceeds never
@@ -28,7 +30,7 @@ const ALLOC_MID = 0.85;
 const ALLOC_UP = 0.95;
 const DOWN_TREND = -0.03;
 const UP_TREND = 0.005;
-const DD_EXIT = -0.02; // flatten after a 2% fall from peak equity
+const DD_EXIT = -0.0175; // flatten after a 1.75% fall from peak equity
 const DD_COOLDOWN = 12; // bars to sit out after a drawdown exit
 const MAX_SLIPPAGE_BPS = 500;
 

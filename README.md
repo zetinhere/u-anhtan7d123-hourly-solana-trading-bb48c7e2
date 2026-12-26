@@ -22,7 +22,7 @@ market-wide drift decides how much exposure is worth carrying. So the bot:
   mean 6h/12h/24h returns and breadth above the EMA;
 - rebalances only every 18 hours and ignores drift under 6% of equity, because
   fees plus pool impact run ~15–25 bps a side and turnover is the enemy;
-- flattens everything after a 2% equity drawdown from its peak and cools off
+- flattens everything after a 1.75% equity drawdown from its peak and cools off
   for 12 bars before it may re-enter.
 
 Parameters were chosen on rolling 72h windows of the dev cut and on a
